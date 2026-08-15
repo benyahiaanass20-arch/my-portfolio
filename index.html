@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anas Ben Yahia — UX/UI Designer</title>
+  <meta name="description" content="Anas Ben Yahia is a UX/UI Designer focused on creating intuitive digital experiences through user research, interface design and interactive prototyping." />
+  <meta name="author" content="Anas Ben Yahia" />
+  <meta name="keywords" content="UX Designer, UI Designer, Product Design, User Research, Prototyping, Morocco, Agadir" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Anas Ben Yahia — UX/UI Designer" />
+  <meta property="og:description" content="UX/UI Designer focused on creating intuitive digital experiences through user research, interface design and interactive prototyping." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anasbenyahia.com" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anas Ben Yahia — UX/UI Designer" />
+  <meta name="twitter:description" content="UX/UI Designer focused on creating intuitive digital experiences." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursorDot"></div>
+    <div class="cursor__ring" id="cursorRing"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <header class="nav" id="nav" role="banner">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__brand" aria-label="Anas Ben Yahia — Home">
+        <span class="nav__name">Anas Ben Yahia</span>
+        <span class="nav__role">UX/UI Designer</span>
+      </a>
+
+      <nav class="nav__links" role="navigation" aria-label="Main navigation">
+        <a href="#services" class="nav__link">Services</a>
+        <a href="#work" class="nav__link">Projects</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn--outline nav__cta">Let's work together</a>
+
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="nav__mobile" id="navMobile" aria-hidden="true">
+      <a href="#services" class="nav__mobile-link" data-close-menu>Services</a>
+      <a href="#work" class="nav__mobile-link" data-close-menu>Projects</a>
+      <a href="#about" class="nav__mobile-link" data-close-menu>About</a>
+      <a href="#contact" class="nav__mobile-link" data-close-menu>Contact</a>
+      <a href="#contact" class="btn btn--outline nav__mobile-cta" data-close-menu>Let's work together</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- Hero background image -->
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <!-- Availability badge -->
+      <div class="hero__badge reveal" aria-label="Availability status">
+        <span class="hero__badge-dot" aria-hidden="true"></span>
+        <span>Available for opportunities</span>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal reveal--delay-1">Designing digital experiences with purpose</p>
+
+        <h1 class="hero__headline">
+          <span class="hero__line reveal reveal--delay-2">Designing experiences</span>
+          <span class="hero__line reveal reveal--delay-3">people understand</span>
+          <span class="hero__line hero__line--italic reveal reveal--delay-4">and remember.</span>
+        </h1>
+
+        <p class="hero__description reveal reveal--delay-5">
+          UX/UI Designer focused on creating intuitive digital experiences<br class="hero__br" />
+          through user research, interface design and interactive prototyping.
+        </p>
+
+        <div class="hero__actions reveal reveal--delay-6">
+          <a href="#work" class="btn btn--primary" id="heroViewWork">View my work</a>
+          <a href="#contact" class="btn btn--ghost" id="heroTalk">Let's talk</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll reveal reveal--delay-7" aria-label="Scroll down indicator">
+        <div class="hero__scroll-line" aria-hidden="true"></div>
+        <span class="hero__scroll-label">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         EXPERIENCE STRIP
+    ═══════════════════════════════════════════ -->
+    <div class="strip" aria-label="Core competencies">
+      <div class="strip__inner">
+        <div class="strip__track">
+          <span class="strip__item">UX Research</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">UI Design</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">Prototyping</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">Design Systems</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">Interaction Design</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">Heuristic Evaluation</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">Multi-platform Design</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item">UX Audit</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="strip__item" aria-hidden="true">UX Research</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">UI Design</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">Prototyping</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">Design Systems</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">Interaction Design</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">Heuristic Evaluation</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">Multi-platform Design</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+          <span class="strip__item" aria-hidden="true">UX Audit</span>
+          <span class="strip__sep" aria-hidden="true">·</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SELECTED WORK
+    ═══════════════════════════════════════════ -->
+    <section class="section work" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__label">Selected Work</span>
+          <h2 class="section__title" id="workTitle">
+            A selection of digital experiences,<br />
+            interfaces and design explorations.
+          </h2>
+        </div>
+
+        <div class="projects" id="projectsGrid">
+          <!-- Project cards injected by JS -->
+        </div>
+
+        <div class="projects__more reveal" style="margin-top: clamp(60px, 8vw, 100px); text-align: center;">
+          <a href="https://www.behance.net/anasbenyahia" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+            See All Projects
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="margin-left:8px">
+              <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SERVICES
+    ═══════════════════════════════════════════ -->
+    <section class="section services" id="services" aria-labelledby="servicesTitle">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__label">What I Do</span>
+          <h2 class="section__title" id="servicesTitle">Crafting clarity<br />from complexity.</h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card reveal" tabindex="0">
+            <span class="service-card__number" aria-hidden="true">01</span>
+            <h3 class="service-card__title">UX Research</h3>
+            <p class="service-card__desc">Understanding users, their needs, behaviors and context. Building the evidence that guides every design decision.</p>
+          </article>
+          <article class="service-card reveal reveal--delay-1" tabindex="0">
+            <span class="service-card__number" aria-hidden="true">02</span>
+            <h3 class="service-card__title">UX/UI Design</h3>
+            <p class="service-card__desc">Designing intuitive and usable digital interfaces that balance clarity, hierarchy and visual quality.</p>
+          </article>
+          <article class="service-card reveal reveal--delay-2" tabindex="0">
+            <span class="service-card__number" aria-hidden="true">03</span>
+            <h3 class="service-card__title">Prototyping</h3>
+            <p class="service-card__desc">Creating interactive prototypes to communicate and validate ideas before a single line of code is written.</p>
+          </article>
+          <article class="service-card reveal reveal--delay-3" tabindex="0">
+            <span class="service-card__number" aria-hidden="true">04</span>
+            <h3 class="service-card__title">UX Audit</h3>
+            <p class="service-card__desc">Identifying usability issues and opportunities for improvement through heuristic evaluation and structured analysis.</p>
+          </article>
+          <article class="service-card reveal reveal--delay-4" tabindex="0">
+            <span class="service-card__number" aria-hidden="true">05</span>
+            <h3 class="service-card__title">Design Systems</h3>
+            <p class="service-card__desc">Creating consistent and scalable interface foundations — components, tokens and documentation that teams can build on.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════════════ -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="about__inner">
+          <div class="about__left">
+            <div class="section__header reveal">
+              <span class="section__label">About</span>
+              <h2 class="about__title" id="aboutTitle">
+                A designer between<br />
+                people, products<br />
+                and technology.
+              </h2>
+            </div>
+          </div>
+          <div class="about__right reveal reveal--delay-2">
+            <p class="about__bio">
+              I'm Anas Ben Yahia, a UX/UI Designer currently pursuing my Diploma in Digital Design at the Cités des Métiers et des Compétences Souss-Massa, specializing in UX Design.
+            </p>
+            <p class="about__bio">
+              My work sits at the intersection of user research and interface craft — I believe that every design decision should be grounded in a clear understanding of the people it serves.
+            </p>
+            <p class="about__bio">
+              Outside of design, I find inspiration in photography, digital painting and reading — disciplines that feed directly into how I think about composition, color and storytelling.
+            </p>
+
+            <div class="about__skills reveal reveal--delay-3">
+              <h3 class="about__skills-title">Core Competencies</h3>
+              <div class="about__skills-grid">
+                <span class="skill-tag">UX Research</span>
+                <span class="skill-tag">User Needs Analysis</span>
+                <span class="skill-tag">UX Audit</span>
+                <span class="skill-tag">Heuristic Evaluation</span>
+                <span class="skill-tag">UI Design</span>
+                <span class="skill-tag">Interactive Prototyping</span>
+                <span class="skill-tag">Design Systems</span>
+                <span class="skill-tag">Multi-platform Design</span>
+                <span class="skill-tag">Competitive Analysis</span>
+                <span class="skill-tag">Problem Solving</span>
+                <span class="skill-tag">Team Collaboration</span>
+              </div>
+            </div>
+
+            <div class="about__tools reveal reveal--delay-4">
+              <h3 class="about__tools-title">Tools</h3>
+              <div class="about__tools-list">
+                <span class="tool-item">Figma</span>
+                <span class="tool-item">Illustrator</span>
+                <span class="tool-item">Photoshop</span>
+                <span class="tool-item">Notion</span>
+              </div>
+            </div>
+
+            <div class="about__languages reveal reveal--delay-5">
+              <h3 class="about__tools-title">Languages</h3>
+              <div class="about__tools-list">
+                <span class="tool-item">Arabic <em>(Native)</em></span>
+                <span class="tool-item">French <em>(Intermediate)</em></span>
+                <span class="tool-item">English <em>(Intermediate)</em></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         HOW I THINK
+    ═══════════════════════════════════════════ -->
+    <section class="section process" id="process" aria-labelledby="processTitle">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__label">How I Think</span>
+          <h2 class="section__title" id="processTitle">A process built<br />around people.</h2>
+        </div>
+
+        <div class="process__steps">
+          <div class="process__step reveal">
+            <span class="process__num" aria-hidden="true">01</span>
+            <div class="process__content">
+              <h3 class="process__step-title">Understand</h3>
+              <p class="process__step-desc">I start by understanding users — their needs, behaviors, mental models and the context in which they interact with a product.</p>
+            </div>
+          </div>
+          <div class="process__connector" aria-hidden="true"></div>
+          <div class="process__step reveal reveal--delay-1">
+            <span class="process__num" aria-hidden="true">02</span>
+            <div class="process__content">
+              <h3 class="process__step-title">Define</h3>
+              <p class="process__step-desc">I translate research into clear problems and design opportunities — framing the right question before generating solutions.</p>
+            </div>
+          </div>
+          <div class="process__connector" aria-hidden="true"></div>
+          <div class="process__step reveal reveal--delay-2">
+            <span class="process__num" aria-hidden="true">03</span>
+            <div class="process__content">
+              <h3 class="process__step-title">Explore</h3>
+              <p class="process__step-desc">I generate and evaluate multiple directions — sketching, wireframing and assessing each against the user problem and business context.</p>
+            </div>
+          </div>
+          <div class="process__connector" aria-hidden="true"></div>
+          <div class="process__step reveal reveal--delay-3">
+            <span class="process__num" aria-hidden="true">04</span>
+            <div class="process__content">
+              <h3 class="process__step-title">Design</h3>
+              <p class="process__step-desc">I transform the chosen direction into clear interfaces and interaction systems — balancing visual quality with functional clarity.</p>
+            </div>
+          </div>
+          <div class="process__connector" aria-hidden="true"></div>
+          <div class="process__step reveal reveal--delay-4">
+            <span class="process__num" aria-hidden="true">05</span>
+            <div class="process__content">
+              <h3 class="process__step-title">Validate</h3>
+              <p class="process__step-desc">I test, observe and refine the experience — using real user feedback to iterate until the solution is genuinely useful.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         EXPERIENCE & EDUCATION
+    ═══════════════════════════════════════════ -->
+    <section class="section timeline-section" id="experience" aria-labelledby="expTitle">
+      <div class="container">
+        <div class="timeline-section__inner">
+
+          <!-- Experience -->
+          <div class="timeline-col">
+            <div class="section__header reveal">
+              <span class="section__label">Experience</span>
+              <h2 class="section__title" id="expTitle">Where I've<br />been.</h2>
+            </div>
+            <div class="timeline">
+              <div class="timeline__item reveal reveal--delay-1">
+                <div class="timeline__marker" aria-hidden="true"></div>
+                <div class="timeline__body">
+                  <span class="timeline__year">2026 — Present</span>
+                  <h3 class="timeline__role">Freelance UX/UI Designer</h3>
+                  <p class="timeline__company">Independent</p>
+                  <ul class="timeline__bullets">
+                    <li>Interface design and user experience consulting</li>
+                    <li>Analysis and valorization of design from AI workflows</li>
+                    <li>Project and deadline management across client work</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="timeline__item reveal reveal--delay-2">
+                <div class="timeline__marker" aria-hidden="true"></div>
+                <div class="timeline__body">
+                  <span class="timeline__year">Mar 2026</span>
+                  <h3 class="timeline__role">UX/UI Design Intern</h3>
+                  <p class="timeline__company">Developpeur-Informatique.ma · PFE</p>
+                  <ul class="timeline__bullets">
+                    <li>User needs analysis and research</li>
+                    <li>Design of 40+ web screens</li>
+                    <li>Visual identity creation</li>
+                    <li>Elaboration of a mini design system</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="timeline-col">
+            <div class="section__header reveal">
+              <span class="section__label">Education</span>
+              <h2 class="section__title" id="eduTitle">Where it<br />began.</h2>
+            </div>
+            <div class="timeline">
+              <div class="timeline__item reveal reveal--delay-1">
+                <div class="timeline__marker" aria-hidden="true"></div>
+                <div class="timeline__body">
+                  <span class="timeline__year">2024 — 2026</span>
+                  <h3 class="timeline__role">Diplôme en Digital Design</h3>
+                  <p class="timeline__company">Cités des Métiers et des Compétences Souss-Massa</p>
+                  <p class="timeline__note">Option UX Design</p>
+                </div>
+              </div>
+              <div class="timeline__item reveal reveal--delay-2">
+                <div class="timeline__marker" aria-hidden="true"></div>
+                <div class="timeline__body">
+                  <span class="timeline__year">2023 — 2024</span>
+                  <h3 class="timeline__role">Commerce et Marketing</h3>
+                  <p class="timeline__company">Faculté des Sciences Juridiques, Économiques et Sociales d'Agadir</p>
+                  <p class="timeline__note">1ère année en Économie</p>
+                </div>
+              </div>
+              <div class="timeline__item reveal reveal--delay-3">
+                <div class="timeline__marker" aria-hidden="true"></div>
+                <div class="timeline__body">
+                  <span class="timeline__year">2023</span>
+                  <h3 class="timeline__role">Baccalauréat</h3>
+                  <p class="timeline__company">Lycée Sidi Ahmed Ouamer</p>
+                  <p class="timeline__note">Physique et Chimie</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════════════ -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact__inner">
+          <div class="contact__blob" aria-hidden="true"></div>
+
+          <div class="contact__text reveal">
+            <span class="section__label">Contact</span>
+            <h2 class="contact__headline" id="contactTitle">
+              Let's create<br />something together.
+            </h2>
+            <p class="contact__sub">Whether you have a specific project in mind, or just want to explore possibilities — I'm ready to listen.</p>
+            
+            <div class="contact__socials" style="margin-top: 48px;">
+              <a href="https://www.behance.net/anasbenyahia" class="contact__social" target="_blank" rel="noopener noreferrer" aria-label="Behance profile">
+                Behance
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2H5.5C6.33 2 7 2.67 7 3.5C7 4.33 6.33 5 5.5 5M2 5H6C6.83 5 7.5 5.67 7.5 6.5C7.5 7.33 6.83 8 6 8H2V2Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9 4.5H12M9 4.5C9 3.67 9.67 3 10.5 3C11.33 3 12 3.67 12 4.5V6C12 7.1 11.1 8 10 8C8.9 8 8 7.1 8 6.36" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </a>
+              <!-- LinkedIn Link -->
+              <a href="#" class="contact__social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                LinkedIn
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4H4V10H2V4ZM3 3C2.45 3 2 2.55 2 2C2 1.45 2.45 1 3 1C3.55 1 4 1.45 4 2C4 2.55 3.55 3 3 3ZM5 4H7V5C7.33 4.4 8.08 4 9 4C10.1 4 11 4.9 11 6V10H9V6.5C9 5.95 8.55 5.5 8 5.5C7.45 5.5 7 5.95 7 6.5V10H5V4Z" fill="currentColor"/></svg>
+              </a>
+              <a href="mailto:benyahiaanass20@gmail.com" class="contact__social" aria-label="Send email">
+                Email
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 3C1 2.45 1.45 2 2 2H10C10.55 2 11 2.45 11 3V9C11 9.55 10.55 10 10 10H2C1.45 10 1 9.55 1 9V3Z" stroke="currentColor" stroke-width="1.2"/><path d="M1 3L6 6.5L11 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact__form-wrapper reveal reveal--delay-2">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('In a real environment, this would send an email! For now, your interest is deeply appreciated.');">
+              <div class="form-group">
+                <input type="text" id="name" class="form-input" placeholder="What's your name?" required />
+                <label for="name" class="sr-only">Name</label>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address" required />
+                <label for="email" class="sr-only">Email</label>
+              </div>
+              <div class="form-group">
+                <textarea id="message" class="form-input form-textarea" placeholder="Tell me about your project..." rows="4" required></textarea>
+                <label for="message" class="sr-only">Message</label>
+              </div>
+              <button type="submit" class="btn btn--primary form-submit">
+                <span>Send Message</span>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9H15M15 9L9 3M15 9L9 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__left">
+          <span class="footer__name">Anas Ben Yahia</span>
+          <span class="footer__role">UX/UI Designer</span>
+        </div>
+        <div class="footer__links">
+          <a href="https://www.behance.net/anasbenyahia" class="footer__link" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="#" class="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:benyahiaanass20@gmail.com" class="footer__link">Email</a>
+        </div>
+        <span class="footer__copy">© 2026 Anas Ben Yahia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Overlay -->
+  <div class="case-study-overlay" id="caseStudyOverlay" aria-modal="true" role="dialog" aria-label="Project case study" aria-hidden="true">
+    <div class="case-study-overlay__inner">
+      <button class="case-study-overlay__close" id="caseStudyClose" aria-label="Close case study">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="case-study-overlay__content" id="caseStudyContent">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js" defer></script>
+
+  <script src="js/cursor.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

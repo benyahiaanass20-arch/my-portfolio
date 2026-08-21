@@ -19,6 +19,11 @@
     gap: var(--space-4);
   }
 
+  /* Let the 5th step span full width when grid is 2-col */
+  .process__step:last-child {
+    grid-column: 1 / -1;
+  }
+
   .timeline-section__inner {
     grid-template-columns: 1fr;
     gap: clamp(64px, 10vw, 120px);
@@ -42,7 +47,7 @@
     direction: ltr;
   }
 
-  .nav__cta {
+  .nav__actions {
     display: none;
   }
 }
@@ -55,6 +60,10 @@
     display: none;
   }
 
+  .nav__actions {
+    display: none;
+  }
+
   .nav__burger {
     display: flex;
   }
@@ -63,18 +72,40 @@
     display: flex;
   }
 
-  /* Hero */
+  /* Hero — fix mobile overlap */
+  .hero {
+    min-height: 100svh;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__bg {
+    inset: 0;
+    position: absolute;
+  }
+
   .hero__headline {
     font-size: clamp(40px, 12vw, 68px);
     gap: 0.03em;
   }
 
   .hero__badge {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-4);
   }
 
   .hero__description {
     font-size: 15px;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__domains {
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero__domain-sep {
+    display: none; /* On mobile, tags wrap so separators look messy */
   }
 
   .hero__scroll {
@@ -82,8 +113,28 @@
   }
 
   /* Strip */
+  .strip {
+    position: relative;
+    z-index: 2;
+  }
+
   .strip__track {
     animation-duration: 18s;
+  }
+
+  /* Sections — ensure they sit above hero */
+  .work,
+  .process,
+  .about,
+  .timeline-section,
+  .contact {
+    position: relative;
+    z-index: 2;
+    background: var(--c-bg);
+  }
+
+  .contact {
+    background: var(--c-bg-surface);
   }
 
   /* Services */
@@ -95,6 +146,10 @@
   .process__steps {
     grid-template-columns: 1fr;
     gap: var(--space-4);
+  }
+
+  .process__step:last-child {
+    grid-column: auto;
   }
 
   /* Project cards */
@@ -126,6 +181,13 @@
 
   .about__title {
     font-size: clamp(28px, 8vw, 44px);
+  }
+
+  /* Skills evidence */
+  .skill-evidence {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
   }
 
   /* Timeline */
@@ -181,6 +243,16 @@
   .cs-process-flow {
     gap: var(--space-2);
   }
+
+  .cs-goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-next-project {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
 }
 
 /* ── Small Mobile ≤ 480px ── */
@@ -194,6 +266,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-3);
+  }
+
+  .hero__domains {
+    justify-content: center;
   }
 
   .hero__actions .btn {
@@ -212,6 +288,15 @@
 
   .cs-img-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact__links-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact__cv-btn {
+    justify-content: center;
   }
 }
 

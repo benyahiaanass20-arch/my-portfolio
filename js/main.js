@@ -64,7 +64,7 @@
      ACTIVE NAV LINK — Scroll tracking
   ─────────────────────────────────────── */
   const navLinks = document.querySelectorAll('.nav__link');
-  const sections = ['services', 'work', 'about', 'contact'];
+  const sections = ['work', 'process', 'about', 'contact'];
 
   function updateActiveNav() {
     let current = '';
@@ -95,13 +95,21 @@
 
   if (grid && data) {
 
-    data.projects.forEach((project, i) => {
+    // Show featured projects first, then others
+    const sortedProjects = [...data.projects].sort((a, b) => {
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+      return 0;
+    });
+
+    sortedProjects.forEach((project, i) => {
 
       const card = document.createElement('article');
-      card.className = 'project-card reveal' + (i > 0 ? '' : '');
+      card.className = 'project-card reveal';
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `View case study: ${project.title}`);
+      card.id = `project-${project.id}`;
 
       const tagsHTML = project.tags
         .map(t => `<span class="project-card__tag">${t}</span>`)
@@ -112,12 +120,22 @@
             class="project-card__img"
             src="${project.image}"
             alt="${project.title} — project screenshot"
-            loading="lazy"
+            loading="${i < 2 ? 'eager' : 'lazy'}"
             decoding="async"
           />`
-        : `<div class="project-card__placeholder">
-            <span class="project-card__placeholder-text">Visual Coming Soon</span>
-           </div>`;
+        : `<div class="project-card__placeholder${project.status ? ' project-card__placeholder--coming' : ''}">
+            <span class="project-card__placeholder-text">${project.status || 'Visual Coming Soon'}</span>
+            ${project.status ? `<span class="project-card__placeholder-domain">${project.domain || ''}</span>` : ''}
+          </div>`;
+
+      // Build enriched info section
+      const problemHTML = project.problemShort
+        ? `<p class="project-card__problem">${project.problemShort}</p>`
+        : '';
+
+      const roleHTML = `<span class="project-card__role">${project.role}</span>`;
+
+      const statusClass = project.status ? ' project-card--coming-soon' : '';
 
       card.innerHTML = `
         <div class="project-card__visual" aria-hidden="true">
@@ -126,15 +144,25 @@
         <div class="project-card__info">
           <div class="project-card__meta">
             <span class="project-card__index">${project.index}</span>
-            <span class="project-card__year">${project.year}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${project.status
+                ? `<span class="project-card__status-chip project-card__status-chip--coming">${project.status}</span>`
+                : project.statusLabel
+                  ? `<span class="project-card__status-chip">${project.statusLabel}</span>`
+                  : ''}
+              <span class="project-card__year">${project.year}</span>
+            </div>
           </div>
           <div class="project-card__body">
             <div>
               <p class="project-card__category">${project.category}</p>
               <h3 class="project-card__title">${project.title}</h3>
+              ${problemHTML}
             </div>
-            <p class="project-card__desc">${project.description}</p>
-            <div class="project-card__tags">${tagsHTML}</div>
+            <div class="project-card__detail-row">
+              ${roleHTML}
+              <div class="project-card__tags">${tagsHTML}</div>
+            </div>
           </div>
           <div class="project-card__cta">
             <span>${project.status ? project.status : 'View Case Study'}</span>
@@ -145,7 +173,7 @@
         </div>
       `;
 
-      if (!project.status) {
+      if (!project.status && project.caseStudy) {
         card.addEventListener('click', function () {
           openCaseStudy(project);
         });
@@ -198,17 +226,61 @@
     `;
   }
 
+  function buildInsightsList(insights) {
+    if (!insights || !insights.length) return '';
+    return `
+      <ul class="cs-insights-list">
+        ${insights.map(i => `<li class="cs-insight-item">${i}</li>`).join('')}
+      </ul>
+    `;
+  }
+
+  function buildGoalsList(goals) {
+    if (!goals || !goals.length) return '';
+    return `
+      <div class="cs-goals-grid">
+        ${goals.map((g, i) => `
+          <div class="cs-goal-item">
+            <span class="cs-goal-num">${String(i + 1).padStart(2, '0')}</span>
+            <p class="cs-goal-text">${g}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function buildDecisionsList(decisions) {
+    if (!decisions || !decisions.length) return '';
+    return `
+      <ul class="cs-decisions-list">
+        ${decisions.map(d => `<li class="cs-decision-item">${d}</li>`).join('')}
+      </ul>
+    `;
+  }
+
   function openCaseStudy(project) {
     if (!overlay || !overlayContent) return;
 
     const cs = project.caseStudy;
-    const researchMethods = cs.research.methods
-      .map(m => `<span class="cs-process-step">${m}</span>`)
-      .join('');
+    if (!cs) return;
+
+    const researchMethods = cs.research && cs.research.methods
+      ? cs.research.methods.map(m => `<span class="cs-process-step">${m}</span>`).join('')
+      : '';
 
     const screensHTML = buildScreens(cs.screens);
+    const insightsHTML = cs.research && cs.research.insights ? buildInsightsList(cs.research.insights) : '';
+    const goalsHTML = cs.goals ? buildGoalsList(cs.goals) : '';
+    const decisionsHTML = cs.designDecisions ? buildDecisionsList(cs.designDecisions) : '';
 
-    overlayContent.innerHTML = `
+    // Count sections for dynamic numbering
+    let sectionNum = 0;
+    function nextNum() {
+      sectionNum++;
+      return String(sectionNum).padStart(2, '0');
+    }
+
+    let html = `
       <div class="cs-hero">
         <span class="cs-category">${project.category}</span>
         <h2 class="cs-title">${project.title}</h2>
@@ -231,56 +303,124 @@
             <span class="cs-meta-label">Tools</span>
             <span class="cs-meta-value">${project.tools.join(', ')}</span>
           </div>
+          ${project.domain ? `<div class="cs-meta-item">
+            <span class="cs-meta-label">Domain</span>
+            <span class="cs-meta-value">${project.domain}</span>
+          </div>` : ''}
         </div>
       </div>
 
-      <!-- 01 — Challenge -->
+      <!-- Challenge -->
       <div class="cs-section">
-        <span class="cs-section-num">01 — The Challenge</span>
+        <span class="cs-section-num">${nextNum()} — The Challenge</span>
         <h3 class="cs-section-title">Problem</h3>
         <p class="cs-section-body">${cs.challenge}</p>
       </div>
+    `;
 
-      <!-- 02 — Research -->
-      <div class="cs-section">
-        <span class="cs-section-num">02 — Research</span>
-        <h3 class="cs-section-title">Methods used</h3>
-        <p class="cs-section-body">${cs.research.description}</p>
-        <div class="cs-process-flow" style="margin-top:var(--space-6);">
-          ${researchMethods}
+    // Goals
+    if (cs.goals && cs.goals.length) {
+      html += `
+        <div class="cs-section">
+          <span class="cs-section-num">${nextNum()} — Goals</span>
+          <h3 class="cs-section-title">What we aimed to achieve</h3>
+          ${goalsHTML}
         </div>
-      </div>
+      `;
+    }
 
-      <!-- 03 — Design Process -->
+    // Research
+    if (cs.research) {
+      html += `
+        <div class="cs-section">
+          <span class="cs-section-num">${nextNum()} — Research</span>
+          <h3 class="cs-section-title">Methods & insights</h3>
+          <p class="cs-section-body">${cs.research.description}</p>
+          <div class="cs-process-flow" style="margin-top:var(--space-6);">
+            ${researchMethods}
+          </div>
+          ${insightsHTML}
+        </div>
+      `;
+    }
+
+    // Design Process
+    html += `
       <div class="cs-section">
-        <span class="cs-section-num">03 — UX Process</span>
+        <span class="cs-section-num">${nextNum()} — UX Process</span>
         <h3 class="cs-section-title">Design flow</h3>
         <div class="cs-process-flow">
           ${buildProcessFlow(cs.process)}
         </div>
       </div>
+    `;
 
-      <!-- 04 — Interface Design -->
+    // Design Decisions
+    if (cs.designDecisions && cs.designDecisions.length) {
+      html += `
+        <div class="cs-section">
+          <span class="cs-section-num">${nextNum()} — Design Decisions</span>
+          <h3 class="cs-section-title">Why I made these choices</h3>
+          ${decisionsHTML}
+        </div>
+      `;
+    }
+
+    // Interface Design
+    html += `
       <div class="cs-section">
-        <span class="cs-section-num">04 — Interface Design</span>
+        <span class="cs-section-num">${nextNum()} — Interface Design</span>
         <h3 class="cs-section-title">Selected screens</h3>
-        ${screensHTML || `<div class="cs-placeholder-img"><span>Screens — Add your Figma exports here</span></div>`}
+        ${screensHTML || `<div class="cs-placeholder-img"><span>Visuals available on Behance &rarr;</span></div>`}
       </div>
+    `;
 
-      <!-- 05 — Outcome -->
+    // Outcome
+    html += `
       <div class="cs-section">
-        <span class="cs-section-num">05 — Outcome</span>
+        <span class="cs-section-num">${nextNum()} — Outcome</span>
         <h3 class="cs-section-title">Result</h3>
         <p class="cs-section-body">${cs.outcome}</p>
 
         <a href="${project.behanceUrl}" class="cs-behance-link" target="_blank" rel="noopener noreferrer" aria-label="View full project on Behance">
-          View on Behance
+          View full project on Behance
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
       </div>
     `;
+
+    // Next project navigation
+    const currentIndex = data.projects.findIndex(p => p.id === project.id);
+    const nextProject = data.projects.find((p, idx) => idx > currentIndex && p.caseStudy && !p.status);
+    if (nextProject) {
+      html += `
+        <div class="cs-next-project" role="button" tabindex="0" data-next-project="${nextProject.id}">
+          <span class="cs-next-label">Next Project</span>
+          <span class="cs-next-title">${nextProject.title}</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      `;
+    }
+
+    overlayContent.innerHTML = html;
+
+    // Bind next project click
+    const nextBtn = overlayContent.querySelector('[data-next-project]');
+    if (nextBtn) {
+      const handler = function () {
+        const np = data.projects.find(p => p.id === nextBtn.dataset.nextProject);
+        if (np) {
+          overlay.scrollTop = 0;
+          openCaseStudy(np);
+        }
+      };
+      nextBtn.addEventListener('click', handler);
+      nextBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); }
+      });
+    }
 
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
@@ -300,11 +440,47 @@
     closeBtn.addEventListener('click', closeCaseStudy);
   }
 
+  // Close overlay on backdrop click
+  if (overlay) {
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeCaseStudy();
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) {
       closeCaseStudy();
     }
   });
+
+  /* ───────────────────────────────────────
+     CONTACT FORM — mailto fallback
+  ─────────────────────────────────────── */
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name    = contactForm.querySelector('#name')?.value    || '';
+      const email   = contactForm.querySelector('#email')?.value   || '';
+      const message = contactForm.querySelector('#message')?.value || '';
+
+      const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+      const body    = encodeURIComponent(
+        'Hi Anas,\n\n' + message + '\n\n---\nFrom: ' + name + '\nReply to: ' + email
+      );
+
+      window.location.href = `mailto:benyahiaanass20@gmail.com?subject=${subject}&body=${body}`;
+    });
+  }
+
+  /* ───────────────────────────────────────
+     FOOTER YEAR — Auto-update
+  ─────────────────────────────────────── */
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) {
+    const year = new Date().getFullYear();
+    footerYear.textContent = `\u00a9 ${year} Anas Ben Yahia`;
+  }
 
   /* ───────────────────────────────────────
      SMOOTH SCROLL — Anchor links

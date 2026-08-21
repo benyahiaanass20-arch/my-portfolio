@@ -65,6 +65,7 @@
 .reveal--delay-5 { transition-delay: 400ms; }
 .reveal--delay-6 { transition-delay: 480ms; }
 .reveal--delay-7 { transition-delay: 560ms; }
+.reveal--delay-8 { transition-delay: 640ms; }
 
 /* Hero reveals fire immediately on load */
 .hero .reveal {
